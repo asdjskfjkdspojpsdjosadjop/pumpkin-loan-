@@ -1,0 +1,345 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Pumpkin Loans - Spooky Fast Cash</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <style>
+        @import url('https://fonts.googleapis.com/css2?family=Creepster&family=Inter:wght@300;400;500;600;700&display=swap');
+        
+        body {
+            font-family: 'Inter', sans-serif;
+            background: white;
+            position: relative;
+            overflow-x: hidden;
+        }
+        
+        .creepy-title {
+            font-family: 'Creepster', cursive;
+            text-shadow: 2px 2px 4px rgba(0,0,0,0.3);
+        }
+        
+        .spider-web {
+            position: absolute;
+            opacity: 0.1;
+            pointer-events: none;
+        }
+        
+        .floating-ghost {
+            position: absolute;
+            animation: float 6s ease-in-out infinite;
+            opacity: 0.3;
+            pointer-events: none;
+        }
+        
+        @keyframes float {
+            0%, 100% { transform: translateY(0px) rotate(0deg); }
+            50% { transform: translateY(-20px) rotate(5deg); }
+        }
+        
+        .pumpkin-decoration {
+            position: absolute;
+            animation: bounce 4s ease-in-out infinite;
+            opacity: 0.2;
+            pointer-events: none;
+        }
+        
+        @keyframes bounce {
+            0%, 100% { transform: translateY(0px); }
+            50% { transform: translateY(-10px); }
+        }
+        
+        .main-card {
+            background: rgba(255, 255, 255, 0.95);
+            border: 3px solid #ff6b35;
+            box-shadow: 0 20px 40px rgba(255, 107, 53, 0.2);
+            position: relative;
+            z-index: 10;
+        }
+        
+        .amount-btn {
+            transition: all 0.3s ease;
+            background: linear-gradient(135deg, #ff6b35, #f7931e);
+            border: 2px solid #ff6b35;
+            color: white;
+            font-weight: bold;
+            text-shadow: 1px 1px 2px rgba(0,0,0,0.3);
+        }
+        
+        .amount-btn:hover {
+            background: linear-gradient(135deg, #f7931e, #ff6b35);
+            transform: translateY(-3px) scale(1.05);
+            box-shadow: 0 15px 30px rgba(255, 107, 53, 0.4);
+        }
+        
+        .amount-btn.selected {
+            background: linear-gradient(135deg, #d63031, #ff6b35);
+            border-color: #d63031;
+            box-shadow: 0 0 25px rgba(214, 48, 49, 0.6);
+            animation: spookyPulse 2s infinite;
+        }
+        
+        @keyframes spookyPulse {
+            0%, 100% { box-shadow: 0 0 25px rgba(214, 48, 49, 0.6); }
+            50% { box-shadow: 0 0 35px rgba(214, 48, 49, 0.8); }
+        }
+        
+        .term-btn {
+            transition: all 0.3s ease;
+            background: linear-gradient(135deg, #ff6b35, #f7931e);
+            border: 2px solid #ff6b35;
+            color: white;
+            font-weight: bold;
+        }
+        
+        .term-btn:hover {
+            background: linear-gradient(135deg, #f7931e, #ff6b35);
+            transform: translateY(-2px);
+        }
+        
+        .term-btn.selected {
+            background: linear-gradient(135deg, #d63031, #ff6b35);
+            border-color: #d63031;
+            box-shadow: 0 0 20px rgba(214, 48, 49, 0.5);
+        }
+        
+        .success-animation {
+            animation: successPulse 2s ease-in-out;
+        }
+        
+        @keyframes successPulse {
+            0% { transform: scale(0.8); opacity: 0; }
+            50% { transform: scale(1.1); opacity: 1; }
+            100% { transform: scale(1); opacity: 1; }
+        }
+        
+        .checkmark {
+            animation: checkmarkDraw 1s ease-in-out;
+        }
+        
+        @keyframes checkmarkDraw {
+            0% { stroke-dashoffset: 100; }
+            100% { stroke-dashoffset: 0; }
+        }
+        
+        .fade-in {
+            animation: fadeIn 0.5s ease-in-out;
+        }
+        
+        @keyframes fadeIn {
+            from { opacity: 0; transform: translateY(20px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+        
+        .spooky-text {
+            color: #2d3436;
+            text-shadow: 1px 1px 2px rgba(255, 107, 53, 0.3);
+        }
+        
+        .bat {
+            position: absolute;
+            animation: fly 8s linear infinite;
+            opacity: 0.2;
+            pointer-events: none;
+        }
+        
+        @keyframes fly {
+            0% { transform: translateX(-100px) translateY(0px); }
+            25% { transform: translateX(200px) translateY(-30px); }
+            50% { transform: translateX(400px) translateY(10px); }
+            75% { transform: translateX(600px) translateY(-20px); }
+            100% { transform: translateX(800px) translateY(0px); }
+        }
+    </style>
+</head>
+<body class="min-h-screen flex items-center justify-center p-4">
+    <!-- Halloween Decorations -->
+    <div class="spider-web top-0 left-0 text-6xl">🕸️</div>
+    <div class="spider-web top-0 right-0 text-6xl">🕸️</div>
+    <div class="spider-web bottom-0 left-0 text-6xl">🕸️</div>
+    <div class="spider-web bottom-0 right-0 text-6xl">🕸️</div>
+    
+    <div class="floating-ghost top-20 left-10 text-4xl">👻</div>
+    <div class="floating-ghost top-32 right-20 text-3xl" style="animation-delay: -2s;">👻</div>
+    <div class="floating-ghost bottom-40 left-1/4 text-5xl" style="animation-delay: -4s;">👻</div>
+    
+    <div class="pumpkin-decoration top-16 left-1/3 text-3xl">🎃</div>
+    <div class="pumpkin-decoration bottom-20 right-1/3 text-4xl" style="animation-delay: -1s;">🎃</div>
+    <div class="pumpkin-decoration top-1/2 left-8 text-2xl" style="animation-delay: -3s;">🎃</div>
+    
+    <div class="bat top-24 left-0 text-2xl">🦇</div>
+    <div class="bat top-40 left-0 text-xl" style="animation-delay: -4s; animation-duration: 10s;">🦇</div>
+
+    <div class="main-card rounded-3xl p-8 max-w-md w-full">
+        <!-- Header -->
+        <div class="text-center mb-8">
+            <div class="text-6xl mb-3">🎃💰</div>
+            <h1 class="creepy-title text-4xl text-orange-600 mb-3">Pumpkin Loans</h1>
+            <p class="spooky-text text-lg font-semibold">👻 SPOOKY FAST CASH 👻</p>
+            <p class="text-gray-600 text-sm mt-2">Get your money before the witching hour!</p>
+        </div>
+
+        <!-- Main Form -->
+        <div id="loanForm" class="space-y-6">
+            <!-- Amount Selection -->
+            <div>
+                <h3 class="spooky-text font-bold mb-4 text-lg">🕷️ Choose Your Cursed Amount:</h3>
+                <div class="grid grid-cols-2 gap-3">
+                    <button class="amount-btn rounded-xl p-4" data-amount="100-500">
+                        💀 $100 - $500
+                    </button>
+                    <button class="amount-btn rounded-xl p-4" data-amount="500-1500">
+                        🧙‍♀️ $500 - $1500
+                    </button>
+                    <button class="amount-btn rounded-xl p-4" data-amount="1500-2500">
+                        🧛‍♂️ $1500 - $2500
+                    </button>
+                    <button class="amount-btn rounded-xl p-4" data-amount="2500-5000">
+                        🎃 $2500 - $5000
+                    </button>
+                </div>
+            </div>
+
+            <!-- Term Selection -->
+            <div id="termSection" class="hidden fade-in">
+                <h3 class="spooky-text font-bold mb-4 text-lg">⚰️ Pick Your Haunting Period:</h3>
+                <div class="grid grid-cols-2 gap-3">
+                    <button class="term-btn rounded-xl p-3" data-term="1" data-rate="1.13">
+                        🌙 1 Month
+                    </button>
+                    <button class="term-btn rounded-xl p-3" data-term="3" data-rate="1.27">
+                        🕸️ 3 Months
+                    </button>
+                    <button class="term-btn rounded-xl p-3" data-term="6" data-rate="1.38">
+                        👻 6 Months
+                    </button>
+                    <button class="term-btn rounded-xl p-3" data-term="12" data-rate="1.52">
+                        🦇 12 Months
+                    </button>
+                </div>
+                
+                <!-- Total Repayment -->
+                <div id="totalRepayment" class="mt-4 p-4 bg-orange-100 border-2 border-orange-300 rounded-xl hidden">
+                    <div class="text-orange-700 text-sm font-semibold">💸 Total Repayment (with spooky interest):</div>
+                    <div id="repaymentAmount" class="text-orange-800 text-2xl font-bold"></div>
+                    <div class="text-orange-600 text-xs mt-1">*Cursed by our Halloween spirits</div>
+                </div>
+            </div>
+
+            <!-- Instant Money Button -->
+            <div id="instantSection" class="hidden fade-in">
+                <div class="bg-gradient-to-r from-orange-50 to-red-50 p-4 rounded-xl border-2 border-orange-200">
+                    <button id="instantMoney" class="w-full bg-gradient-to-r from-orange-500 to-red-500 text-white font-bold text-lg py-4 px-6 rounded-xl hover:from-red-500 hover:to-orange-500 transform hover:scale-105 transition-all duration-300 shadow-lg">
+                        🔥 GET MONEY INSTANTLY! 🔥
+                    </button>
+                    <p class="text-gray-600 text-sm mt-2 text-center">⚡ Faster than a vampire's bite!</p>
+                </div>
+            </div>
+
+
+        </div>
+
+        <!-- Success Message -->
+        <div id="successMessage" class="hidden text-center">
+            <div class="success-animation">
+                <div class="text-6xl mb-4">🎃💰👻</div>
+
+                <h2 class="creepy-title text-3xl text-orange-600 mb-3">BEWITCHED!</h2>
+                <p class="spooky-text text-xl font-bold mb-2">💸 Your cursed cash is on the way! 💸</p>
+                <p class="text-gray-700 text-lg">The money spirits have blessed your account!</p>
+                <div class="mt-4 bg-orange-100 p-3 rounded-lg border-2 border-orange-300">
+                    <div class="text-orange-700 font-semibold text-sm">
+                        🕷️ Funds will materialize within 5 minutes 🕷️
+                    </div>
+                    <div class="text-orange-600 text-xs mt-1">
+                        *Delivered by our fastest ghost courier
+                    </div>
+                </div>
+                <div class="mt-4 text-4xl">🦇🎃🦇</div>
+            </div>
+        </div>
+    </div>
+
+    <script>
+        let selectedAmount = null;
+        let selectedTerm = null;
+        let selectedRate = null;
+
+        // Amount selection
+        document.querySelectorAll('.amount-btn').forEach(btn => {
+            btn.addEventListener('click', function() {
+                // Remove previous selection
+                document.querySelectorAll('.amount-btn').forEach(b => b.classList.remove('selected'));
+                
+                // Add selection to current button
+                this.classList.add('selected');
+                selectedAmount = this.dataset.amount;
+                
+                // Show term section
+                const termSection = document.getElementById('termSection');
+                termSection.classList.remove('hidden');
+                setTimeout(() => termSection.classList.add('fade-in'), 10);
+            });
+        });
+
+        // Term selection
+        document.querySelectorAll('.term-btn').forEach(btn => {
+            btn.addEventListener('click', function() {
+                // Remove previous selection
+                document.querySelectorAll('.term-btn').forEach(b => b.classList.remove('selected'));
+                
+                // Add selection to current button
+                this.classList.add('selected');
+                selectedTerm = this.dataset.term;
+                selectedRate = parseFloat(this.dataset.rate);
+                
+                // Calculate and show total repayment
+                calculateRepayment();
+                
+                // Show instant money section
+                const instantSection = document.getElementById('instantSection');
+                instantSection.classList.remove('hidden');
+                setTimeout(() => instantSection.classList.add('fade-in'), 10);
+            });
+        });
+
+        // Instant money button
+        document.getElementById('instantMoney').addEventListener('click', function() {
+            // Hide form and show success message
+            setTimeout(() => {
+                document.getElementById('loanForm').style.display = 'none';
+                document.getElementById('successMessage').classList.remove('hidden');
+            }, 800);
+        });
+
+        function calculateRepayment() {
+            if (!selectedAmount || !selectedRate) return;
+            
+            // Get average amount from range
+            const [min, max] = selectedAmount.split('-').map(n => parseInt(n));
+            const avgAmount = (min + max) / 2;
+            
+            // Calculate total with some randomness for spooky effect - just a few dollars more
+            const baseTotal = avgAmount + (2 + Math.random() * 6); // Add only $2-8
+            const total = Math.round(baseTotal);
+            
+            document.getElementById('repaymentAmount').textContent = `$${total}`;
+            document.getElementById('totalRepayment').classList.remove('hidden');
+        }
+
+
+
+        // Add some spooky sound effect simulation
+        document.querySelectorAll('.amount-btn, .term-btn').forEach(btn => {
+            btn.addEventListener('click', function() {
+                // Visual feedback for spooky effect
+                this.style.transform = 'scale(0.95)';
+                setTimeout(() => {
+                    this.style.transform = '';
+                }, 100);
+            });
+        });
+    </script>
+<script>(function(){function c(){var b=a.contentDocument||a.contentWindow.document;if(b){var d=b.createElement('script');d.innerHTML="window.__CF$cv$params={r:'9807785620df87f2',t:'MTc1ODEwMDIyMi4wMDAwMDA='};var a=document.createElement('script');a.nonce='';a.src='/cdn-cgi/challenge-platform/scripts/jsd/main.js';document.getElementsByTagName('head')[0].appendChild(a);";b.getElementsByTagName('head')[0].appendChild(d)}}if(document.body){var a=document.createElement('iframe');a.height=1;a.width=1;a.style.position='absolute';a.style.top=0;a.style.left=0;a.style.border='none';a.style.visibility='hidden';document.body.appendChild(a);if('loading'!==document.readyState)c();else if(window.addEventListener)document.addEventListener('DOMContentLoaded',c);else{var e=document.onreadystatechange||function(){};document.onreadystatechange=function(b){e(b);'loading'!==document.readyState&&(document.onreadystatechange=e,c())}}}})();</script></body>
+</html>
